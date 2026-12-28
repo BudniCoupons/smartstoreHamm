@@ -17,9 +17,10 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 h1{font-size:28px;line-height:1.15;color:var(--bl);margin-top:6px}
 .bar{width:44px;height:3px;background:var(--or);margin:10px 0 16px}
 header img{width:92px;height:auto;flex:none}
-.lang{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
-.lang button{border:2px solid var(--bl);background:#fff;color:var(--bl);border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.lang{display:flex;gap:3px;flex-wrap:nowrap;justify-content:space-between;margin:6px 0 14px}
+.lang button{border:2px solid var(--bl);background:#fff;color:var(--bl);border-radius:999px;padding:6px 6px;font:600 12px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;flex:1 1 auto}
 .lang button[aria-pressed=true]{background:var(--bl);color:#fff}
+@media(max-width:340px){.lang button{font-size:11px;padding:6px 3px;border-width:1.5px}}
 .vid{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(30,62,149,.28);aspect-ratio:9/16;width:100%}
 .vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
@@ -89,7 +90,7 @@ function show(k,play){const t=T[k];cur=k;last=-1;stopSay();document.documentElem
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  v.src='assets/video/'+k+'.mp4';v.load();setSnd();try{history.replaceState(null,'','#'+k);localStorage.setItem('lang',k)}catch(e){}
  if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
-$('lang').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'" aria-pressed="false">'+T[k].n+'</button>').join('');
+$('lang').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'" aria-pressed="false">'+({de:'DE',en:'EN'}[k]||T[k].n)+'</button>').join('');
 $('lang').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k,true)};
 const h=location.hash.slice(1);
 let k0=T[h]?h:'';try{if(!k0)k0=localStorage.getItem('lang')||''}catch(e){}
