@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="assets/logo.png"><title>Smartstore Hamm – So funktioniert's</title>
+<meta name="description" content="Einkaufen außerhalb der Öffnungszeiten: 8–9 Uhr und 20–21 Uhr per EC-Karte. Erklärvideo und Anleitung.">
+<meta property="og:title" content="Smartstore Hamm – So funktioniert's">
+<meta property="og:image" content="assets/poster.jpg">
+<style>
+:root{--bl:#1e3e95;--lb:#11a9e2;--co:#ff7864;--or:#e87428;--bg:#e8eef6;--tx:#3e4454}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lab{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--or);margin-top:6px}
+h1{font-size:28px;line-height:1.15;color:var(--bl);margin-top:6px}
+.bar{width:44px;height:3px;background:var(--or);margin:10px 0 16px}
+header img{width:92px;height:auto;flex:none}
+.lang{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.lang button{border:2px solid var(--bl);background:#fff;color:var(--bl);border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bl);color:#fff}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(30,62,149,.28);aspect-ratio:9/16;width:100%}
+.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{color:#fff;font-weight:700;border-radius:999px;padding:8px 16px;font-size:16px}
+.note{font-size:14px;margin:6px 0 2px}
+.note b{color:var(--bl)}
+ol{list-style:none;margin-top:14px;display:grid;gap:10px}
+li{background:#fff;border-radius:16px;padding:14px 14px 14px 56px;position:relative;font-size:15px;box-shadow:0 2px 8px rgba(30,62,149,.08)}
+li::before{content:attr(data-n);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--bl);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+li h2{font-size:16px;color:var(--bl);margin-bottom:2px}
+li p+p{margin-top:4px}
+[dir=rtl] li{padding:14px 56px 14px 14px}[dir=rtl] li::before{left:auto;right:14px}
+#pick{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:480px;margin:0 auto;padding:24px 16px}#pick h1{font-size:24px}#pick .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pick button{border:0;border-radius:16px;background:#fff;color:var(--bl);font:700 20px system-ui;padding:20px 8px;box-shadow:0 3px 10px rgba(30,62,149,.14);cursor:pointer}#pick button:active{background:var(--bl);color:#fff}.hint{background:#fff;border-left:5px solid var(--co);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:13px}.tools button{border:2px solid var(--bl);background:#fff;color:var(--bl);border-radius:999px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}.warn{font-size:12px;color:#9a4b00}[hidden]{display:none!important}footer{margin-top:22px;font-size:12px;color:#6b7387;text-align:center}
+</style>
+</head>
+<body>
+<body>
+<section id="pick" hidden>
+  <img src="assets/logo.png" alt="Logo" width="110" style="height:auto">
+  <div class="lab">SMARTSTORE · STADTTEIL HAMM</div>
+  <h1>Sprache wählen<br><span style="font-size:15px;font-weight:500;color:#3e4454">Choose language · Dil seçin · Wybierz język · Выберите язык · زبان را انتخاب کنید</span></h1>
+  <div class="g" id="pickg"></div>
+</section>
+<main id="app" hidden>
+<header>
+  <div><div class="lab">SMARTSTORE · STADTTEIL HAMM</div><h1 id="h1"></h1><div class="bar"></div></div>
+  <img src="assets/logo.png" alt="Logo" width="92" height="80">
+</header>
+<nav class="lang" id="lang" aria-label="Sprache / Language"></nav>
+<div class="vid"><video id="v" controls playsinline preload="metadata" poster="assets/poster.jpg"></video></div>
+<div class="tools"><button id="snd" type="button" aria-pressed="true"></button><span class="warn" id="warn" hidden></span></div>
+<div class="chips"><span class="chip" style="background:var(--lb)">8 – 9</span><span class="chip" style="background:var(--co)">20 – 21</span></div>
+<p class="note" id="note1"></p>
+<p class="note" id="note2"></p>
+<ol id="steps"></ol>
+<div class="hint" id="notice"></div>
+<footer>Smartstore · Stadtteil Hamm</footer>
+</main>
+<script>
+const T={
+de:{notice:'Hinweis: Du autorisierst Dich über Deine EC-Karte. Der Einkauf wird videoüberwacht.',n:'Deutsch',h1:'Einkaufen, wann es Dir passt',n1:'Zusätzlich zu 09 – 20 Uhr: Zutritt per EC-Karte von <b>8 – 9 Uhr</b> und <b>20 – 21 Uhr</b>.',n2:'Die gültigen Öffnungszeiten stehen am Terminal.',
+ s:[['EC-Karte vorhalten','Halte Deine EC-Karte an das Terminal vor der Tür und autorisiere so Deinen Zutritt. Am Terminal siehst Du auch die gültigen Öffnungszeiten.'],['Ganz normal einkaufen','Die Tür öffnet automatisch – dann ganz normal einkaufen.'],['Alkohol und Tabak','<b>Alkohol:</b> Am Alkoholschrank erfolgt die Alterskontrolle per Personalausweis.','<b>Tabak:</b> Ware an der Kasse wählen, Alterskontrolle, bezahlen – dann wird die Ware ausgegeben.'],['Selbst abkassieren','Bezahlt wird mit jeder EC-Karte oder Mastercard.'],['Auschecken am Ausgang','Die Schranke öffnet nur mit der EC-Karte, mit der Du eingecheckt hast.']]},
+en:{notice:'Note: You authorise yourself with your EC card. Your shopping is video-monitored.',n:'English',h1:'Shop whenever it suits you',n1:'In addition to 9 am – 8 pm: entry by EC card from <b>8 – 9 am</b> and <b>8 – 9 pm</b>.',n2:'The valid opening hours are shown at the terminal.',
+ s:[['Hold your EC card to the terminal','Hold your EC card to the terminal in front of the door to authorise your entry. The valid opening hours are shown at the terminal.'],['Shop as usual','The door opens automatically – then shop as usual.'],['Alcohol and tobacco','<b>Alcohol:</b> age check with your ID card at the alcohol cabinet.','<b>Tobacco:</b> choose goods at the checkout, have your age checked, pay – the goods are dispensed.'],['Self-checkout','Pay with any EC card or Mastercard.'],['Check out at the exit','The exit barrier opens only with the EC card you used to check in.']]},
+tr:{notice:'Not: Girişinizi EC kartınızla onaylarsınız. Alışveriş video ile izlenmektedir.',n:'Türkçe',h1:'Size uygun olduğunda alışveriş yapın',n1:'09:00 – 20:00 saatlerine ek olarak: EC kartıyla giriş <b>08:00 – 09:00</b> ve <b>20:00 – 21:00</b> saatleri arasında.',n2:'Geçerli çalışma saatleri terminalde yazar.',
+ s:[['EC kartınızı terminale tutun','Girişinizi onaylamak için EC kartınızı kapının önündeki terminale tutun. Geçerli çalışma saatlerini terminalde görebilirsiniz.'],['Normal şekilde alışveriş yapın','Kapı otomatik olarak açılır – sonra normal şekilde alışveriş yapın.'],['Alkol ve tütün','<b>Alkol:</b> alkol dolabında yaş kontrolü kimlik kartıyla yapılır.','<b>Tütün:</b> ürünü kasada seçin, yaş kontrolü yaptırın, ödeyin – ürün verilir.'],['Kendi kasanızda ödeyin','Herhangi bir EC kartı veya Mastercard ile ödeyin.'],['Çıkışta check-out','Çıkış bariyeri yalnızca giriş yaptığınız EC kartıyla açılır.']]},
+pl:{notice:'Informacja: Autoryzujesz się kartą EC. Zakupy są objęte monitoringiem wizyjnym.',n:'Polski',h1:'Rób zakupy, kiedy Ci pasuje',n1:'Oprócz godzin 9 – 20: wejście kartą EC w godzinach <b>8 – 9</b> i <b>20 – 21</b>.',n2:'Obowiązujące godziny otwarcia są podane na terminalu.',
+ s:[['Przyłóż kartę EC','Przyłóż kartę EC do terminala przed drzwiami, aby autoryzować wejście. Obowiązujące godziny otwarcia są podane na terminalu.'],['Zakupy jak zwykle','Drzwi otwierają się automatycznie – potem rób zakupy jak zwykle.'],['Alkohol i papierosy','<b>Alkohol:</b> kontrola wieku dowodem osobistym przy szafie z alkoholem.','<b>Papierosy:</b> wybierz towar przy kasie, poddaj się kontroli wieku, zapłać – towar zostanie wydany.'],['Kasa samoobsługowa','Zapłać dowolną kartą EC lub Mastercard.'],['Wyjście','Bramka wyjściowa otwiera się tylko kartą EC użytą przy wejściu.']]},
+ru:{notice:'Примечание: вы авторизуетесь с помощью карты EC. Покупки ведутся под видеонаблюдением.',n:'Русский',h1:'Покупки в удобное для вас время',n1:'Помимо 9 – 20 часов: вход по карте EC с <b>8 до 9</b> и с <b>20 до 21</b> часа.',n2:'Действующие часы работы указаны на терминале.',
+ s:[['Приложите карту EC','Приложите карту EC к терминалу перед дверью, чтобы подтвердить вход. Действующие часы работы указаны на терминале.'],['Покупки как обычно','Дверь откроется автоматически – затем делайте покупки как обычно.'],['Алкоголь и табак','<b>Алкоголь:</b> проверка возраста по удостоверению личности у шкафа с алкоголем.','<b>Табак:</b> выберите товар на кассе, пройдите проверку возраста, оплатите – товар будет выдан.'],['Касса самообслуживания','Оплатите любой картой EC или Mastercard.'],['Выход','Выходной турникет открывается только той картой EC, с которой вы входили.']]},
+fa:{notice:'توجه: شما با کارت EC خود احراز هویت می‌کنید. خرید شما تحت نظارت دوربین است.',n:'فارسی',rtl:1,h1:'هر وقت که برایتان مناسب است خرید کنید',n1:'علاوه بر ساعت ۹ تا ۲۰: ورود با کارت EC از ساعت <b>۸ تا ۹</b> و <b>۲۰ تا ۲۱</b>.',n2:'ساعات کاری معتبر روی ترمینال نمایش داده می‌شود.',
+ s:[['کارت EC را به ترمینال بگیرید','برای تأیید ورود، کارت EC خود را به ترمینال جلوی در بگیرید. ساعات کاری معتبر روی ترمینال نمایش داده می‌شود.'],['مثل همیشه خرید کنید','در به‌طور خودکار باز می‌شود – سپس مثل همیشه خرید کنید.'],['الکل و دخانیات','<b>الکل:</b> بررسی سن با کارت شناسایی در کمد الکل انجام می‌شود.','<b>دخانیات:</b> کالا را در صندوق انتخاب کنید، سن شما بررسی می‌شود، پرداخت کنید – کالا تحویل داده می‌شود.'],['صندوق خودپرداز','با هر کارت EC یا مسترکارت پرداخت کنید.'],['خروج','مانع خروج فقط با همان کارت EC که هنگام ورود استفاده کرده‌اید باز می‌شود.']]}
+};
+const VL={de:'de-DE',en:'en-GB',tr:'tr-TR',pl:'pl-PL',ru:'ru-RU',fa:'fa-IR'};
+const SND={de:['Sprachausgabe an','Sprachausgabe aus','Auf diesem Gerät ist keine Stimme für diese Sprache installiert – bitte die Untertitel lesen.'],en:['Voice on','Voice off','No voice for this language on this device – please read the subtitles.'],tr:['Sesli anlatım açık','Sesli anlatım kapalı','Bu cihazda bu dil için ses yok – lütfen altyazıyı okuyun.'],pl:['Lektor włączony','Lektor wyłączony','Brak głosu dla tego języka na tym urządzeniu – przeczytaj napisy.'],ru:['Озвучка включена','Озвучка выключена','На этом устройстве нет голоса для этого языка – читайте субтитры.'],fa:['گفتار روشن','گفتار خاموش','برای این زبان روی این دستگاه صدایی نصب نیست – لطفاً زیرنویس را بخوانید.']};
+const $=id=>document.getElementById(id);
+let cues=[],cfg={audioInVideo:[]},cur=null,voiceOn=true,last=-1;
+fetch('assets/cues.json').then(r=>r.json()).then(j=>cues=j.cues).catch(()=>{});
+fetch('assets/config.json').then(r=>r.json()).then(j=>cfg=j).catch(()=>{});
+function pickVoice(l){const p=VL[l].slice(0,2);const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===VL[l])||vs.find(v=>v.lang.slice(0,2)===p)}
+function say(txt){if(!('speechSynthesis' in window)||!voiceOn||cfg.audioInVideo.includes(cur))return;speechSynthesis.cancel();const v=pickVoice(cur);$('warn').hidden=!!v;if(!v)return;const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=1.02;speechSynthesis.speak(u)}
+function stopSay(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+const v=$('v');
+v.addEventListener('timeupdate',()=>{if(v.paused)return;const t=v.currentTime;const i=cues.findIndex(c=>t>=c.s&&t<c.e);if(i!==last){last=i;if(i>=0)say(cues[i][cur]);else stopSay()}});
+['pause','seeking','ended'].forEach(e=>v.addEventListener(e,()=>{stopSay();last=-1}));
+v.addEventListener('play',()=>{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u);speechSynthesis.getVoices()}});
+function setSnd(){const s=SND[cur];$('snd').textContent='🔊 '+(voiceOn?s[0]:s[1]);$('snd').setAttribute('aria-pressed',voiceOn);$('warn').textContent=s[2];if(!voiceOn){stopSay();$('warn').hidden=true}}
+$('snd').onclick=()=>{voiceOn=!voiceOn;setSnd();last=-1};
+function show(k,play){const t=T[k];cur=k;last=-1;stopSay();document.documentElement.lang=k;document.documentElement.dir=t.rtl?'rtl':'ltr';
+ $('pick').hidden=true;$('app').hidden=false;
+ $('h1').textContent=t.h1;$('note1').innerHTML=t.n1;$('note2').innerHTML='<b>'+t.n2+'</b>';$('notice').textContent=t.notice;
+ $('steps').innerHTML=t.s.map((s,i)=>'<li data-n="'+(i+1)+'"><h2>'+s[0]+'</h2>'+s.slice(1).map(p=>'<p>'+p+'</p>').join('')+'</li>').join('');
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ v.src='assets/video/'+k+'.mp4';v.load();setSnd();try{history.replaceState(null,'','#'+k)}catch(e){}
+ if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+$('lang').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'" aria-pressed="false">'+T[k].n+'</button>').join('');
+$('pickg').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'">'+T[k].n+'</button>').join('');
+$('lang').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k,true)};
+$('pickg').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k,true)};
+const h=location.hash.slice(1);
+if(T[h])show(h,false);else $('pick').hidden=false;
+</script>
+</body></html>

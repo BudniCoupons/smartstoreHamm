@@ -1,0 +1,124 @@
+{
+ "cues": [
+  {
+   "s": 0.6,
+   "e": 6.2,
+   "de": "Jetzt auch von 8 bis 9 Uhr und von 20 bis 21 Uhr einkaufen.",
+   "en": "Now you can shop from 8 to 9 am and from 8 to 9 pm, too.",
+   "tr": "Artık sabah 8–9 ve akşam 20–21 saatleri arasında da alışveriş yapabilirsiniz.",
+   "pl": "Teraz możesz robić zakupy także od 8 do 9 i od 20 do 21.",
+   "ru": "Теперь можно делать покупки и с 8 до 9, и с 20 до 21 часа.",
+   "fa": "اکنون می‌توانید از ساعت ۸ تا ۹ و از ۲۰ تا ۲۱ هم خرید کنید."
+  },
+  {
+   "s": 7.0,
+   "e": 12.3,
+   "de": "Regulär 09 bis 20 Uhr geöffnet, in den Zusatzzeiten Zutritt per EC-Karte. Die gültigen Öffnungszeiten stehen am Terminal.",
+   "en": "Regular hours: 9 am to 8 pm; in the extra hours, entry is by EC card. The valid opening hours are shown at the terminal.",
+   "tr": "Normal saatler 09:00 – 20:00; ek saatlerde giriş EC kartıyla yapılır. Geçerli çalışma saatleri terminalde yazar.",
+   "pl": "Godziny standardowe: 9 do 20; w godzinach dodatkowych wejście kartą EC. Obowiązujące godziny otwarcia są podane na terminalu.",
+   "ru": "Обычные часы: с 9 до 20; в дополнительные часы вход по карте EC. Действующие часы работы указаны на терминале.",
+   "fa": "ساعات عادی ۹ تا ۲۰ است؛ در ساعات اضافی ورود با کارت EC انجام می‌شود. ساعات کاری معتبر روی ترمینال نمایش داده می‌شود."
+  },
+  {
+   "s": 13.0,
+   "e": 19.8,
+   "de": "In 5 Schritten einkaufen.",
+   "en": "Shopping in 5 simple steps.",
+   "tr": "5 basit adımda alışveriş.",
+   "pl": "Zakupy w 5 prostych krokach.",
+   "ru": "Покупки в 5 простых шагов.",
+   "fa": "خرید در ۵ مرحلهٔ ساده."
+  },
+  {
+   "s": 20.6,
+   "e": 24.4,
+   "de": "Schritt 1: EC-Karte an das Terminal vor der Tür halten – Zutritt autorisieren.",
+   "en": "Step 1: Hold your EC card to the terminal in front of the door to authorise your entry.",
+   "tr": "1. Adım: Girişinizi onaylamak için EC kartınızı kapının önündeki terminale tutun.",
+   "pl": "Krok 1: Przyłóż kartę EC do terminala przed drzwiami, aby autoryzować wejście.",
+   "ru": "Шаг 1: Приложите карту EC к терминалу перед дверью, чтобы подтвердить вход.",
+   "fa": "مرحله ۱: برای تأیید ورود، کارت EC خود را به ترمینال جلوی در بگیرید."
+  },
+  {
+   "s": 24.6,
+   "e": 28.3,
+   "de": "Die gültigen Öffnungszeiten stehen am Terminal.",
+   "en": "The valid opening hours are shown at the terminal.",
+   "tr": "Geçerli çalışma saatleri terminalde yazar.",
+   "pl": "Obowiązujące godziny otwarcia są podane na terminalu.",
+   "ru": "Действующие часы работы указаны на терминале.",
+   "fa": "ساعات کاری معتبر روی ترمینال نمایش داده می‌شود."
+  },
+  {
+   "s": 29.0,
+   "e": 32.8,
+   "de": "Schritt 2: Die Tür öffnet automatisch – dann ganz normal einkaufen.",
+   "en": "Step 2: The door opens automatically. Then shop as usual.",
+   "tr": "2. Adım: Kapı otomatik olarak açılır. Sonra normal şekilde alışveriş yapın.",
+   "pl": "Krok 2: Drzwi otwierają się automatycznie. Potem rób zakupy jak zwykle.",
+   "ru": "Шаг 2: Дверь откроется автоматически. Затем делайте покупки как обычно.",
+   "fa": "مرحله ۲: در به‌طور خودکار باز می‌شود. سپس مثل همیشه خرید کنید."
+  },
+  {
+   "s": 33.6,
+   "e": 39.8,
+   "de": "Schritt 3: Am Alkoholschrank erfolgt die Alterskontrolle per Personalausweis.",
+   "en": "Step 3: At the alcohol cabinet, your age is checked with your ID card.",
+   "tr": "3. Adım: Alkol dolabında yaşınız kimlik kartıyla kontrol edilir.",
+   "pl": "Krok 3: Przy szafie z alkoholem wiek sprawdzany jest dowodem osobistym.",
+   "ru": "Шаг 3: У шкафа с алкоголем возраст проверяют по удостоверению личности.",
+   "fa": "مرحله ۳: در کمد الکل، سن شما با کارت شناسایی بررسی می‌شود."
+  },
+  {
+   "s": 40.6,
+   "e": 46.3,
+   "de": "Tabak: Ware an der Kasse wählen, Alterskontrolle, bezahlen – dann wird die Ware ausgegeben.",
+   "en": "Tobacco: choose your goods at the checkout, have your age checked and pay – the goods are dispensed.",
+   "tr": "Tütün ürünleri: Ürünü kasada seçin, yaş kontrolü yaptırın ve ödeyin – ürün verilir.",
+   "pl": "Papierosy: wybierz towar przy kasie, poddaj się kontroli wieku i zapłać – towar zostanie wydany.",
+   "ru": "Табак: выберите товар на кассе, пройдите проверку возраста и оплатите – товар будет выдан.",
+   "fa": "دخانیات: کالا را در صندوق انتخاب کنید، سن شما بررسی می‌شود و پرداخت می‌کنید – کالا تحویل داده می‌شود."
+  },
+  {
+   "s": 47.2,
+   "e": 53.3,
+   "de": "Schritt 4: Artikel selbst scannen. Bezahlt wird mit jeder EC-Karte oder Mastercard.",
+   "en": "Step 4: Scan your items at the self-checkout. Pay with any EC card or Mastercard.",
+   "tr": "4. Adım: Ürünlerinizi self-checkout kasasında okutun. Herhangi bir EC kartı veya Mastercard ile ödeyin.",
+   "pl": "Krok 4: Zeskanuj artykuły przy kasie samoobsługowej. Zapłać dowolną kartą EC lub Mastercard.",
+   "ru": "Шаг 4: Отсканируйте товары на кассе самообслуживания. Оплатите любой картой EC или Mastercard.",
+   "fa": "مرحله ۴: کالاها را در صندوق خودپرداز اسکن کنید. با هر کارت EC یا مسترکارت پرداخت کنید."
+  },
+  {
+   "s": 54.0,
+   "e": 59.8,
+   "de": "Schritt 5: Die Schranke öffnet nur mit der EC-Karte vom Einchecken.",
+   "en": "Step 5: The exit barrier opens only with the EC card you used to check in.",
+   "tr": "5. Adım: Çıkış bariyeri yalnızca giriş yaptığınız EC kartıyla açılır.",
+   "pl": "Krok 5: Bramka wyjściowa otwiera się tylko kartą EC użytą przy wejściu.",
+   "ru": "Шаг 5: Выходной турникет открывается только той картой EC, с которой вы входили.",
+   "fa": "مرحله ۵: مانع خروج فقط با همان کارت EC که هنگام ورود استفاده کرده‌اید باز می‌شود."
+  },
+  {
+   "s": 60.8,
+   "e": 65.3,
+   "de": "Einkaufen, wann es Dir passt. Die gültigen Öffnungszeiten stehen am Terminal.",
+   "en": "Shop whenever it suits you. The valid opening hours are shown at the terminal.",
+   "tr": "Size uygun olduğunda alışveriş yapın. Geçerli çalışma saatleri terminalde yazar.",
+   "pl": "Rób zakupy, kiedy Ci pasuje. Obowiązujące godziny otwarcia są podane na terminalu.",
+   "ru": "Делайте покупки, когда вам удобно. Действующие часы работы указаны на терминале.",
+   "fa": "هر وقت که برایتان مناسب است خرید کنید. ساعات کاری معتبر روی ترمینال نمایش داده می‌شود."
+  },
+  {
+   "s": 65.6,
+   "e": 69.9,
+   "de": "Hinweis: Du autorisierst Dich über Deine EC-Karte. Der Einkauf wird videoüberwacht.",
+   "en": "Note: You authorise yourself with your EC card. Your shopping is video-monitored.",
+   "tr": "Not: Girişinizi EC kartınızla onaylarsınız. Alışveriş video ile izlenmektedir.",
+   "pl": "Informacja: Autoryzujesz się kartą EC. Zakupy są objęte monitoringiem wizyjnym.",
+   "ru": "Примечание: вы авторизуетесь с помощью карты EC. Покупки ведутся под видеонаблюдением.",
+   "fa": "توجه: شما با کارت EC خود احراز هویت می‌کنید. خرید شما تحت نظارت دوربین است."
+  }
+ ]
+}
