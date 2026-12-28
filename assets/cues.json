@@ -3,12 +3,12 @@
   {
    "s": 0.6,
    "e": 6.2,
-   "de": "Jetzt auch von 8 bis 9 Uhr und von 20 bis 21 Uhr einkaufen.",
-   "en": "Now you can shop from 8 to 9 am and from 8 to 9 pm, too.",
-   "tr": "Artık sabah 8 ile 9 ve akşam 20 ile 21 saatleri arasında da alışveriş yapabilirsiniz.",
-   "pl": "Teraz możesz robić zakupy także od 8 do 9 i od 20 do 21.",
-   "ru": "Теперь можно делать покупки и с 8 до 9, и с 20 до 21 часа.",
-   "fa": "اکنون می‌توانید از ساعت ۸ تا ۹ و از ۲۰ تا ۲۱ هم خرید کنید."
+   "de": "Herzlich willkommen in unserer Filiale! Hier kannst Du auch außerhalb der normalen Öffnungszeiten einkaufen.",
+   "en": "Welcome to our store! Here you can also shop outside the normal opening hours.",
+   "tr": "Şubemize hoş geldiniz! Burada normal çalışma saatleri dışında da alışveriş yapabilirsiniz.",
+   "pl": "Witamy w naszym sklepie! Tutaj możesz robić zakupy także poza normalnymi godzinami otwarcia.",
+   "ru": "Добро пожаловать в наш магазин! Здесь можно делать покупки и вне обычных часов работы.",
+   "fa": "به فروشگاه ما خوش آمدید! اینجا می‌توانید خارج از ساعات کاری عادی هم خرید کنید."
   },
   {
    "s": 7.0,
@@ -23,7 +23,7 @@
   {
    "s": 13.0,
    "e": 19.8,
-   "de": "In 5 Schritten einkaufen.",
+   "de": "In fünf Schritten einkaufen.",
    "en": "Shopping in 5 simple steps.",
    "tr": "Beş basit adımda alışveriş.",
    "pl": "Zakupy w 5 prostych krokach.",
