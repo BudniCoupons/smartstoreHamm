@@ -37,13 +37,7 @@ li p+p{margin-top:4px}
 </head>
 <body>
 <body>
-<section id="pick" hidden>
-  <img src="assets/logo.png" alt="Logo" width="110" style="height:auto">
-  <div class="lab">SMARTSTORE · STADTTEIL HAMM</div>
-  <h1>Sprache wählen<br><span style="font-size:15px;font-weight:500;color:#3e4454">Choose language · Dil seçin · Wybierz język · Выберите язык · زبان را انتخاب کنید</span></h1>
-  <div class="g" id="pickg"></div>
-</section>
-<main id="app" hidden>
+<main id="app">
 <header>
   <div><div class="lab">SMARTSTORE · STADTTEIL HAMM</div><h1 id="h1"></h1><div class="bar"></div></div>
   <img src="assets/logo.png" alt="Logo" width="92" height="80">
@@ -89,17 +83,17 @@ v.addEventListener('play',()=>{if('speechSynthesis' in window){const u=new Speec
 function setSnd(){const s=SND[cur];$('snd').textContent='🔊 '+(voiceOn?s[0]:s[1]);$('snd').setAttribute('aria-pressed',voiceOn);$('warn').textContent=s[2];if(!voiceOn){stopSay();$('warn').hidden=true}}
 $('snd').onclick=()=>{voiceOn=!voiceOn;setSnd();last=-1};
 function show(k,play){const t=T[k];cur=k;last=-1;stopSay();document.documentElement.lang=k;document.documentElement.dir=t.rtl?'rtl':'ltr';
- $('pick').hidden=true;$('app').hidden=false;
+ 
  $('h1').textContent=t.h1;$('note1').innerHTML=t.n1;$('note2').innerHTML='<b>'+t.n2+'</b>';$('notice').textContent=t.notice;
  $('steps').innerHTML=t.s.map((s,i)=>'<li data-n="'+(i+1)+'"><h2>'+s[0]+'</h2>'+s.slice(1).map(p=>'<p>'+p+'</p>').join('')+'</li>').join('');
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- v.src='assets/video/'+k+'.mp4';v.load();setSnd();try{history.replaceState(null,'','#'+k)}catch(e){}
+ v.src='assets/video/'+k+'.mp4';v.load();setSnd();try{history.replaceState(null,'','#'+k);localStorage.setItem('lang',k)}catch(e){}
  if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
 $('lang').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'" aria-pressed="false">'+T[k].n+'</button>').join('');
-$('pickg').innerHTML=Object.keys(T).map(k=>'<button data-k="'+k+'">'+T[k].n+'</button>').join('');
 $('lang').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k,true)};
-$('pickg').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k,true)};
 const h=location.hash.slice(1);
-if(T[h])show(h,false);else $('pick').hidden=false;
+let k0=T[h]?h:'';try{if(!k0)k0=localStorage.getItem('lang')||''}catch(e){}
+if(!T[k0]){const n=(navigator.language||'de').slice(0,2);k0=T[n]?n:'de'}
+show(k0,false);
 </script>
 </body></html>
