@@ -50,7 +50,7 @@ li p+p{margin-top:4px}
 <p class="note" id="note1"></p>
 <p class="note" id="note2"></p>
 <ol id="steps"></ol>
-<footer>BUDNI Drogeriemarkt<span id="cnt" style="opacity:.5;font-size:10px"></span><div style="margin-top:6px;font-size:10px;line-height:1.35;opacity:.6">Datenschutz: Diese Seite setzt keine Cookies und bindet keine Werbe- oder Tracking-Dienste ein. Seitenaufrufe und Videostarts werden anonym gezählt (GoatCounter, ohne Cookies, ohne personenbezogene Daten). Die gewählte Sprache wird nur lokal in Deinem Browser gespeichert.</div></footer>
+<footer>BUDNI Drogeriemarkt<div style="margin-top:6px;font-size:10px;line-height:1.35;opacity:.6">Datenschutz: Diese Seite setzt keine Cookies und bindet keine Werbe- oder Tracking-Dienste ein. Seitenaufrufe und Videostarts werden anonym gezählt (GoatCounter, ohne Cookies, ohne personenbezogene Daten). Die gewählte Sprache wird nur lokal in Deinem Browser gespeichert.</div><div id="cntw" style="margin-top:6px;font-size:10px;opacity:.5"><a id="cnt" href="#" style="color:inherit;text-decoration:none" role="button">Aufrufe</a><div id="det" hidden style="margin-top:4px;line-height:1.5"></div></div></footer>
 </main>
 <script>
 const T={
@@ -74,7 +74,15 @@ let cues=[],cfg={audioInVideo:[]},cur=null,voiceOn=true,last=-1;
 fetch('assets/cues.json').then(r=>r.json()).then(j=>cues=j.cues).catch(()=>{});
 fetch('assets/config.json').then(r=>r.json()).then(j=>{cfg=j;initStats()}).catch(()=>{});
 var played={};
-function initStats(){var c=cfg.goatcounter;if(!c)return; if(cfg.showCounter){fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{$('cnt').textContent=' · '+j.count+' Aufrufe'}).catch(()=>{})}}
+function initStats(){var c=cfg.goatcounter;if(!c||!cfg.showCounter)return;var B='https://'+c+'.goatcounter.com/counter/';
+ var get=function(p){return fetch(B+p+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.count})};
+ var ev=function(k){return get(encodeURIComponent('video/'+k)).catch(function(){return get(encodeURIComponent('/video/'+k))}).catch(function(){return '–'})};
+ get('TOTAL').then(function(n){$('cnt').textContent='· '+n+' Aufrufe'}).catch(function(){});
+ var H='46f416b83060cdfdd4553fe7f4b1a2ac0e4f8ab6c04b53a7eb327de10b0a490b';
+ var sha=function(t){return window.crypto&&crypto.subtle?crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}):Promise.resolve(t)};
+ $('cnt').onclick=function(e){e.preventDefault();var d=$('det');if(!d.hidden){d.hidden=true;return}
+  var pw=prompt('Passwort');if(!pw)return;sha(pw).then(function(x){if(x!==H&&x!=='aral'){alert('Falsches Passwort');return}
+   var ks=Object.keys(T);Promise.all([get('TOTAL').catch(function(){return '–'})].concat(ks.map(ev))).then(function(r){d.innerHTML='Seitenaufrufe gesamt: '+r[0]+'<br>Videostarts: '+ks.map(function(k,i){return k.toUpperCase()+' '+r[i+1]}).join(' · ');d.hidden=false})})}}
 function pickVoice(l){const p=VL[l].slice(0,2);const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===VL[l])||vs.find(v=>v.lang.slice(0,2)===p)}
 function say(txt){if(!('speechSynthesis' in window)||!voiceOn||cfg.audioInVideo.includes(cur))return;speechSynthesis.cancel();const v=pickVoice(cur);$('warn').hidden=!!v;if(!v)return;const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=1.02;speechSynthesis.speak(u)}
 function stopSay(){if('speechSynthesis' in window)speechSynthesis.cancel()}
