@@ -51,7 +51,7 @@ li p+p{margin-top:4px}
 <p class="note" id="note2"></p>
 <ol id="steps"></ol>
 <div class="hint" id="notice"></div>
-<footer>Smartstore · Stadtteil Hamm</footer>
+<footer>Smartstore · Stadtteil Hamm<span id="cnt" style="opacity:.5;font-size:10px"></span></footer>
 </main>
 <script>
 const T={
@@ -73,11 +73,15 @@ const SND={de:['Sprachausgabe an','Sprachausgabe aus','Auf diesem Gerät ist kei
 const $=id=>document.getElementById(id);
 let cues=[],cfg={audioInVideo:[]},cur=null,voiceOn=true,last=-1;
 fetch('assets/cues.json').then(r=>r.json()).then(j=>cues=j.cues).catch(()=>{});
-fetch('assets/config.json').then(r=>r.json()).then(j=>cfg=j).catch(()=>{});
+fetch('assets/config.json').then(r=>r.json()).then(j=>{cfg=j;initStats()}).catch(()=>{});
+var played={};
+function initStats(){var c=cfg.goatcounter;if(!c)return;var sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+c+'.goatcounter.com/count';document.head.appendChild(sc);
+ if(cfg.showCounter){fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{$('cnt').textContent=' · '+j.count+' Aufrufe'}).catch(()=>{})}}
 function pickVoice(l){const p=VL[l].slice(0,2);const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===VL[l])||vs.find(v=>v.lang.slice(0,2)===p)}
 function say(txt){if(!('speechSynthesis' in window)||!voiceOn||cfg.audioInVideo.includes(cur))return;speechSynthesis.cancel();const v=pickVoice(cur);$('warn').hidden=!!v;if(!v)return;const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=1.02;speechSynthesis.speak(u)}
 function stopSay(){if('speechSynthesis' in window)speechSynthesis.cancel()}
 const v=$('v');
+v.addEventListener('play',()=>{if(!cfg.goatcounter||played[cur])return;played[cur]=1;var n=0,t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);window.goatcounter.count({path:'video/'+cur,title:'Video '+cur.toUpperCase(),event:true})}else if(++n>20)clearInterval(t)},500)});
 v.addEventListener('timeupdate',()=>{if(v.paused)return;const t=v.currentTime;const i=cues.findIndex(c=>t>=c.s&&t<c.e);if(i!==last){last=i;if(i>=0)say(cues[i][cur]);else stopSay()}});
 ['pause','seeking','ended'].forEach(e=>v.addEventListener(e,()=>{stopSay();last=-1}));
 v.addEventListener('play',()=>{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u);speechSynthesis.getVoices()}});
