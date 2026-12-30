@@ -35,6 +35,7 @@ li p+p{margin-top:4px}
 [dir=rtl] li{padding:14px 56px 14px 14px}[dir=rtl] li::before{left:auto;right:14px}
 #pick{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:480px;margin:0 auto;padding:24px 16px}#pick h1{font-size:24px}#pick .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pick button{border:0;border-radius:16px;background:#fff;color:var(--bl);font:700 20px system-ui;padding:20px 8px;box-shadow:0 3px 10px rgba(30,62,149,.14);cursor:pointer}#pick button:active{background:var(--bl);color:#fff}.hint{background:#fff;border-left:5px solid var(--co);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:13px}.tools button{border:2px solid var(--bl);background:#fff;color:var(--bl);border-radius:999px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}.warn{font-size:12px;color:#9a4b00}[hidden]{display:none!important}footer{margin-top:22px;font-size:12px;color:#6b7387;text-align:center}
 </style>
+<script data-goatcounter="https://smartstore.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <body>
@@ -75,8 +76,7 @@ let cues=[],cfg={audioInVideo:[]},cur=null,voiceOn=true,last=-1;
 fetch('assets/cues.json').then(r=>r.json()).then(j=>cues=j.cues).catch(()=>{});
 fetch('assets/config.json').then(r=>r.json()).then(j=>{cfg=j;initStats()}).catch(()=>{});
 var played={};
-function initStats(){var c=cfg.goatcounter;if(!c)return;var sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+c+'.goatcounter.com/count';document.head.appendChild(sc);
- if(cfg.showCounter){fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{$('cnt').textContent=' · '+j.count+' Aufrufe'}).catch(()=>{})}}
+function initStats(){var c=cfg.goatcounter;if(!c)return; if(cfg.showCounter){fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{$('cnt').textContent=' · '+j.count+' Aufrufe'}).catch(()=>{})}}
 function pickVoice(l){const p=VL[l].slice(0,2);const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===VL[l])||vs.find(v=>v.lang.slice(0,2)===p)}
 function say(txt){if(!('speechSynthesis' in window)||!voiceOn||cfg.audioInVideo.includes(cur))return;speechSynthesis.cancel();const v=pickVoice(cur);$('warn').hidden=!!v;if(!v)return;const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=1.02;speechSynthesis.speak(u)}
 function stopSay(){if('speechSynthesis' in window)speechSynthesis.cancel()}
